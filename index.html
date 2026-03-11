@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador CrediVit Naucalpan</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+        <header>
+            <img src="NAUCALPAN.png" alt="Logo CrediVit" id="appLogo" class="logo">
+            <h1>Simulador de Crédito Vivienda</h1>
+        </header>
+
+        <main>
+            <section class="inputs-container">
+                <!-- Input 1: Saldo Total -->
+                <div class="input-group">
+                    <label for="inputSavings">Saldo Total en la Subcuenta de Vivienda</label>
+                    <input type="text" id="inputSavings" placeholder="$ 0.00" autocomplete="off">
+                </div>
+
+                <div class="separator">O</div>
+
+                <!-- Input 2: Precalificación -->
+                <div class="input-group">
+                    <label for="inputPrequal">Monto de Precalificación (90%)</label>
+                    <input type="text" id="inputPrequal" placeholder="$ 0.00" autocomplete="off">
+                    <p class="legend-text">Ingresa aquí la cantidad si ya cuentas con tu precalificación de Infonavit
+                    </p>
+                </div>
+
+                <div class="separator">O</div>
+
+                <!-- Input 3: MejoraSí -->
+                <div class="input-group">
+                    <label for="inputMejoraSi">MejoraSí</label>
+                    <input type="text" id="inputMejoraSi" placeholder="$ 0.00" autocomplete="off">
+                    <p class="legend-text">Ingresa aquí la cantidad si la persona no cotiza en el IMSS y tiene Saldo
+                        en la Subcuenta de Vivienda</p>
+                </div>
+            </section>
+
+            <section class="results-section">
+                <h3>Resultados</h3>
+
+                <!-- Error Message (Hidden by default) -->
+                <div id="minAmountError" class="error-message" style="display: none;">
+                    <p>El monto mínimo para procesar es de:</p>
+                    <p class="highlight">$ 30,000.00 (90%)</p>
+                    <p>Si tu cantidad es menor, consulta con tu líder para conocer el procedimiento especial.</p>
+                </div>
+
+                <!-- Results Content -->
+                <div id="resultsContent">
+                    <div class="result-row">
+                        <span id="appliedSavingsLabel">Ahorro Aplicado (90%):</span>
+                        <span id="appliedSavings">$ 0.00</span>
+                    </div>
+
+                    <div class="result-row">
+                        <span id="commissionLabel">Comisión por Servicio (28%):</span>
+                        <span id="commission">-$ 0.00</span>
+                    </div>
+                    <div class="result-row">
+                        <span>Inscripción a Infonavit:</span>
+                        <span id="fee">-$ 1,800.00</span>
+                    </div>
+
+                    <hr>
+
+                    <div class="result-row total">
+                        <span>MONTO NETO DEL CLIENTE:</span>
+                        <span id="netAmount">$ 0.00</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="actions">
+                <button id="generatePdfBtn" class="primary-btn">Descargar Cotización (PDF)</button>
+            </section>
+
+            <section class="disclaimer">
+                <p><strong>Nota Importante:</strong> Esta cotización es de carácter informativo y está sujeta a la
+                    validación final de documentos según las políticas vigentes de Credivit e Infonavit.</p>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
